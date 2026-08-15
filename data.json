@@ -3,7 +3,7 @@
     "id": 1,
     "name": "Laptop",
     "category": "Electronics",
-    "price": 60000
+    "price": 52000
   },
   {
     "id": 2,
@@ -28,5 +28,11 @@
     "name": "Wireless Mouse",
     "category": "Electronics",
     "price": 799
+  },
+  {
+    "id": 6,
+    "name": "Bluetooth Headphones",
+    "category": "Electronics",
+    "price": 1299
   }
 ]
