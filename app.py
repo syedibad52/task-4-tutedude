@@ -125,5 +125,14 @@ def success():
     return render_template("success.html")
 
 
+# ---------------------------------------------------------------------------
+# Task 3: To-Do Page (frontend route added in master_1)
+# ---------------------------------------------------------------------------
+@app.route("/todo", methods=["GET"])
+def todo():
+    """Render the To-Do item submission form."""
+    return render_template("todo.html", error=None, success=None)
+
+
 if __name__ == "__main__":
     app.run(debug=True)
