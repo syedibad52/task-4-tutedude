@@ -124,6 +124,65 @@ def submit():
 def success():
     return render_template("success.html")
 
+# ---------------------------------------------------------------------------
+# Task 3: Backend API for To-Do items (added in master_2)
+# ---------------------------------------------------------------------------
+TODO_COLLECTION_NAME = os.environ.get("TODO_COLLECTION_NAME", "todo_items")
+
+_todo_collection = None
+
+
+def get_todo_collection():
+    """Return the MongoDB todo_items collection."""
+    global _client, _todo_collection
+    if _todo_collection is not None:
+        return _todo_collection
+
+    if not MONGO_URI:
+        raise ConfigurationError(
+            "MONGO_URI is not set. Add it to your .env file or environment "
+            "variables (see .env.example)."
+        )
+
+    if _client is None:
+        _client = MongoClient(MONGO_URI, serverSelectionTimeoutMS=5000)
+        _client.admin.command("ping")
+
+    _todo_collection = _client[DB_NAME][TODO_COLLECTION_NAME]
+    return _todo_collection
+
+
+@app.route("/submittodoitem", methods=["POST"])
+def submit_todo_item():
+    """Accept itemName and itemDescription via POST, store in MongoDB."""
+    item_name = request.form.get("itemName", "").strip()
+    item_description = request.form.get("itemDescription", "").strip()
+
+    if not item_name or not item_description:
+        return jsonify({
+            "success": False,
+            "error": "Both itemName and itemDescription are required."
+        }), 400
+
+    try:
+        collection = get_todo_collection()
+        document = {
+            "itemName": item_name,
+            "itemDescription": item_description,
+            "created_at": datetime.now(timezone.utc),
+        }
+        result = collection.insert_one(document)
+        return jsonify({
+            "success": True,
+            "message": "To-Do item saved successfully!",
+            "insertedId": str(result.inserted_id),
+        }), 201
+    except (PyMongoError, ConfigurationError) as exc:
+        return jsonify({
+            "success": False,
+            "error": f"Could not save to MongoDB: {exc}"
+        }), 500
+
 
 # ---------------------------------------------------------------------------
 # Task 3: To-Do Page (frontend route added in master_1)
