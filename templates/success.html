@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Success</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="card success-card">
+    <div class="success-icon">✔</div>
+    <h1>Data submitted successfully</h1>
+    <a class="back-link" href="{{ url_for('index') }}">← Submit another entry</a>
+  </div>
+</body>
+</html>
